@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Husnah, a story told slowly</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3b1f33;--F:"Fraunces",Georgia,"Times New Roman",serif}
+html{background:#0a1330}html.lock{overflow:hidden}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--F);font-weight:300;font-variation-settings:"SOFT" 100;font-size:1.2rem;line-height:1.55;color:var(--ink);overflow-x:hidden}
+svg{display:block;width:100%;overflow:visible}
+#intro{position:fixed;inset:0;z-index:60;background:#0a1330;display:grid;place-content:center;text-align:center;color:#cfe0ff;transition:opacity 1.2s,visibility 0s 1.2s;cursor:pointer}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .ar{font-family:Amiri,serif;font-size:clamp(1.8rem,7vw,3rem);color:#f0d98c;margin:0 0 1rem}
+#intro p:last-child{font-style:italic;margin:0;opacity:.75}
+.bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#8fb4ff,#ff8fb4);z-index:40}
+.cur{display:none;position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:50;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media (hover:hover) and (pointer:fine){.cur{display:block}}
+#cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#tall{height:600vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#stage>*{position:absolute}
+#stage>.sky{inset:0}
+.sun{left:50%;bottom:20%;width:80vmin;height:80vmin;margin-left:-40vmin;border-radius:50%;background:radial-gradient(#fff3b8,rgba(255,243,184,0) 66%);opacity:0}
+.hills{left:0;width:100%;bottom:20%;height:42%}
+.gnd{left:0;right:0;bottom:0;height:24%}
+.name{top:7%;left:0;right:0;margin:0;text-align:center;font-size:clamp(4.4rem,23vw,17rem);line-height:1;letter-spacing:-.02em;pointer-events:none}
+.ltr{display:inline-block;--t:0;color:rgb(calc(207 + var(--t)*(var(--r) - 207)) calc(224 + var(--t)*(var(--g) - 224)) calc(255 + var(--t)*(var(--b) - 255)) / var(--t));-webkit-text-stroke:1.2px rgb(207 224 255 / calc(1 - var(--t)*.9));font-variation-settings:"wght" calc(100 + var(--t)*650),"SOFT" 100,"WONK" 1}
+.fl{transform-origin:50% 92%;line-height:0;transform:scale(0)}
+.man{bottom:calc(12% - clamp(10px,2.6vw,18px));width:clamp(100px,26vw,185px)}.man svg{filter:drop-shadow(0 0 7px rgba(170,195,255,.4));transition:filter 1.4s}.still .man svg{filter:none}
+.wm{bottom:12%;width:clamp(84px,19vw,140px)}
+.leg{transform-box:fill-box;transform-origin:50% 0}
+.mbody{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(7deg);transition:transform 1.4s}
+.still .mbody{transform:none}
+.m2{opacity:0}.still .m2{opacity:1}.still .m1{opacity:0}.still .puff{display:none}
+.puff,.tail{transform-box:fill-box}.tail{transform-origin:0 0}
+@media (prefers-reduced-motion:no-preference){
+ .puff{animation:pf 2s ease-out infinite}
+ .tail{animation:tl 2.2s ease-in-out infinite alternate}
+ #intro .ar,#intro p:last-child{animation:ri 1.6s both}#intro p:last-child{animation-delay:.7s}
+ .rv{transition:opacity 1s,transform 1s,filter 1s}
+}
+@keyframes ri{from{opacity:0;filter:blur(8px)}}
+@keyframes pf{from{transform:translate(0,0) scale(.5);opacity:.8}to{transform:translate(14px,-10px) scale(1.6);opacity:0}}
+@keyframes tl{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+.co,.su{transition:opacity 1s}.su{opacity:0}.dash .su{opacity:1}.dash .co{opacity:0}.dash .m2{opacity:0}.wk,.spk{opacity:0}.spk{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){.dash .wk{animation:wkk 3.4s infinite}.dash .e2{animation:ewk 3.4s infinite}.dash .spk{animation:spk 3.4s infinite}}
+@keyframes wkk{0%,80%,100%{opacity:0}86%,94%{opacity:1}}
+@keyframes ewk{0%,80%,100%{opacity:1}86%,94%{opacity:0}}
+@keyframes spk{0%,84%,100%{opacity:0;transform:scale(.3)}90%{opacity:1;transform:scale(1.2)}96%{opacity:0}}
+.ask{margin-top:6rem;text-align:center}.big2{font-size:clamp(2rem,7vw,3.6rem);font-weight:300;line-height:1.15;margin:.2rem 0 0;letter-spacing:-.02em}
+.arena{position:relative;height:12rem;max-width:26rem;margin:1.2rem auto 0}.arena[hidden]{display:none}
+.arena .btn{position:absolute;top:calc(50% - 1.6rem);margin:0;transition:transform .4s,left .35s cubic-bezier(.3,1.6,.5,1),top .35s cubic-bezier(.3,1.6,.5,1)}
+.arena .yes{left:calc(50% - 6.2rem);background:#2f9e6a}.arena .no{left:calc(50% + 1rem)}
+.out{min-height:3rem;color:#c2417a;font-style:italic;margin:.8rem 0 0}
+.cap{top:38%;left:0;right:0;margin:0 auto;max-width:34rem;padding:0 1.4rem;text-align:center;font-style:italic;font-size:clamp(1.4rem,4.6vw,2.2rem);line-height:1.3;color:#fff;text-shadow:0 1px 16px rgba(5,10,30,.6);transition:opacity .5s,transform .5s,filter .5s,color .8s}
+.lite .cap{color:var(--ink);text-shadow:0 1px 16px rgba(255,255,255,.85)}
+.cap.out{opacity:0;transform:translateY(10px);filter:blur(6px)}
+.sh{bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#dfe8ff;font-style:italic;letter-spacing:.04em;transition:opacity .6s}
+.after{position:relative;z-index:5;background:linear-gradient(#86c47c 0,#ffe8c2 14rem,#ffd3e3 60%,#e9dcff);padding:5rem 1.4rem calc(5rem + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:60rem;margin:0 auto}
+h2{font-weight:300;font-style:italic;font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 .3rem}
+.lead{color:#7a5a6c;font-style:italic;margin:0 0 2rem}
+.ql{list-style:none;margin:0;padding:0}
+.ql li{border-top:1px solid rgba(59,31,51,.2)}.ql li:last-child{border-bottom:1px solid rgba(59,31,51,.2)}
+.qb{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:.5rem 0;font-size:clamp(2.4rem,11vw,5.6rem);line-height:1.1;letter-spacing:-.02em;font-variation-settings:"wght" 160,"SOFT" 100,"WONK" 1;transition:font-variation-settings .7s,color .5s}
+.qb:focus-visible{outline:2px solid #c2417a;outline-offset:2px}
+.open .qb{font-variation-settings:"wght" 720,"SOFT" 100,"WONK" 1;color:#c2417a}
+.qp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s}
+.qp>div{overflow:hidden}.open .qp{grid-template-rows:1fr}
+.qp p{margin:0 0 1.2rem;max-width:30rem;font-size:1.4rem;font-style:italic}
+.dua{margin:5rem 0 0;text-align:center}
+.ar{font-family:Amiri,serif;direction:rtl;font-size:clamp(2rem,7vw,3rem);line-height:1.9;color:#a2486f;margin:0}
+.ref{font-style:italic;color:#7a5a6c;margin:0 0 1.2rem}
+.big{font-size:clamp(2.2rem,8vw,4.6rem);font-weight:200;line-height:1.1;text-align:center;margin:5rem 0 1rem;letter-spacing:-.02em}
+.small{text-align:center;font-style:italic;color:#7a5a6c;margin:0 0 .4rem}
+.signed{text-align:center;color:#c2417a;font-style:italic;margin:0 0 2.5rem}
+.btn{font:inherit;display:block;margin:0 auto;color:#fff;background:#c2417a;border:0;border-radius:3rem;padding:.8rem 2rem;cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rv{opacity:0;transform:translateY(26px);filter:blur(6px)}.rv.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div id="intro"><p class="ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p>a story, told slowly</p></div>
+<div class="bar" id="bar"></div><div class="cur" id="cur"></div><canvas id="cv" aria-hidden="true"></canvas>
+
+<div id="tall"><div id="stage">
+  <div class="sky" id="sky"></div><div class="sun" id="sun"></div>
+  <svg class="hills" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path id="h1" d="M0 190Q150 90 320 170T640 150T1000 110V400H0Z"/><path id="h2" d="M0 260Q200 180 400 250T800 220T1000 240V400H0Z"/></svg>
+  <div class="gnd" id="gnd"></div>
+  <h1 class="name" id="name" aria-label="Husnah"></h1>
+  <div id="fx" style="inset:0"></div>
+  <div class="man" id="man"><svg viewBox="0 0 120 230" role="img" aria-label="A young man walking alone in the dark, hands in his pockets">
+    <ellipse cx="60" cy="219" rx="34" ry="6" fill="rgba(0,0,0,.18)"/>
+    <g class="leg"><rect x="46" y="140" width="13" height="75" rx="6" fill="#1d2a45"/><rect x="42" y="208" width="22" height="10" rx="5" fill="#0e1424"/></g>
+    <g class="leg"><rect x="62" y="140" width="13" height="75" rx="6" fill="#1d2a45"/><rect x="58" y="208" width="22" height="10" rx="5" fill="#0e1424"/></g>
+    <g class="mbody">
+      <path class="co" d="M36 72Q60 58 84 72L90 150Q60 162 30 150Z" fill="#3a5b8c"/>
+      <path class="co" d="M36 76Q26 112 54 122M84 76Q94 112 66 122" stroke="#31507f" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <g class="co"><path d="M42 66Q60 84 78 66L80 80Q60 98 40 80Z" fill="#e07a5f"/><path d="M68 80L78 114L67 111Z" fill="#e07a5f"/></g><g class="su"><path d="M36 76Q26 112 38 138M84 76Q94 112 82 138" stroke="#0d0d12" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M35 72Q60 60 85 72L93 152Q60 165 27 152Z" fill="#0d0d12"/><path d="M50 66L60 114L70 66Z" fill="#f5f5f7"/><path d="M50 66L58 104M70 66L62 104" stroke="#2d2d38" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M57 74L60 80L63 74L61.6 106L60 110L58.4 106Z" fill="#8b1e3f"/><path d="M71 90h8v5h-8Z" fill="#fff"/><circle cx="38" cy="142" r="5.5" fill="#8a5a3b"/><circle cx="82" cy="142" r="5.5" fill="#8a5a3b"/></g>
+      <circle cx="60" cy="44" r="18" fill="#8a5a3b"/>
+      <path class="co" d="M41 42Q42 16 60 16Q78 16 79 42Q60 34 41 42Z" fill="#e9c46a"/>
+      <circle class="e1" cx="53" cy="46" r="1.8" fill="#1b1b1b"/><circle class="e2" cx="67" cy="46" r="1.8" fill="#1b1b1b"/>
+      <path class="m1" d="M54 55H66" stroke="#3a2216" stroke-width="2" stroke-linecap="round"/>
+      <path class="m2" d="M53 53Q60 61 67 53" stroke="#3a2216" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path class="su" d="M42 38Q44 19 60 19Q76 19 78 38Q70 27 60 27Q50 27 42 38Z" fill="#111"/>
+      <path class="su" d="M52 54Q61 64 70 52" stroke="#3a2216" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path class="wk" d="M63.5 46Q67 42.5 70.5 46" stroke="#1b1b1b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <g class="su" fill="rgba(255,255,255,.14)" stroke="#1a1a1f" stroke-width="1.6"><circle cx="53" cy="46" r="6.5"/><circle cx="67" cy="46" r="6.5"/><path d="M59.5 45H60.5M46.5 45L42 43M73.5 45L78 43" fill="none"/></g>
+      <path class="spk" d="M83 37l1.6 4.4 4.4 1.6-4.4 1.6L83 49l-1.6-4.4L77 43l4.4-1.6Z" fill="#ffe08a"/>
+      
+    </g></svg></div>
+  <div class="wm" id="wm"><svg viewBox="0 0 120 250" role="img" aria-label="Husnah arriving in a flowing rose gown and soft shawl, holding flowers">
+    <ellipse cx="60" cy="247" rx="48" ry="7" fill="rgba(0,0,0,.16)"/><g id="sway">
+    <path d="M60 84Q36 96 30 150Q22 210 14 244Q60 256 106 244Q98 210 90 150Q84 96 60 84Z" fill="#e58aa6"/>
+    <path d="M42 92Q30 130 38 168M78 92Q90 130 82 168" stroke="#d9739a" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M34 56Q34 24 60 24Q86 24 86 56Q92 96 76 126Q66 100 60 94Q54 100 44 126Q28 96 34 56Z" fill="#fff0f6" stroke="#f3c6d6"/>
+    <circle cx="60" cy="54" r="15" fill="#9b6a4a"/>
+    <path class="tail" d="M84 60Q110 90 100 132Q90 110 82 96Z" fill="#fff0f6" stroke="#f3c6d6"/>
+    <path d="M50.5 52Q54 48.5 57.5 52M62.5 52Q66 48.5 69.5 52" stroke="#2a1a12" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="50" cy="58" r="3.4" fill="#e88a9a" opacity=".35"/><circle cx="70" cy="58" r="3.4" fill="#e88a9a" opacity=".35"/>
+    <path d="M50 57.5Q60 70 70 57.5Q60 61 50 57.5Z" fill="#fff" stroke="#3a2216" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="38" cy="170" r="5.5" fill="#9b6a4a"/><circle cx="82" cy="170" r="5.5" fill="#9b6a4a"/>
+    <circle cx="33" cy="164" r="5" fill="#f48fb1"/><circle cx="41" cy="162" r="5" fill="#ffd36b"/><circle cx="37" cy="157" r="5" fill="#ce93d8"/>
+  </g></svg></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="sh" id="sh">Scroll slowly</p>
+</div></div>
+
+<main class="after"><div class="wrap">
+  <h2 class="rv">What I admire about you</h2>
+  <p class="lead rv">Touch a word.</p>
+  <ul class="ql rv" id="ql"></ul>
+  <section class="dua rv">
+    <p class="ar" lang="ar" dir="rtl">بَارَكَ اللَّهُ فِيكِ</p><p class="ref">May Allah bless you.</p>
+    <p class="ar" lang="ar" dir="rtl">جَزَاكِ اللَّهُ خَيْرًا</p><p class="ref">May Allah reward you with goodness.</p>
+  </section>
+  <p class="big rv">Thank you for being exactly who you are.</p>
+  <p class="small rv">No reply needed. I only wanted you to know.</p>
+  <p class="signed rv" id="signed"></p>
+  <button class="btn rv" id="petals">Let the petals fall</button>
+  <section class="ask rv">
+    <p class="small">One last question</p>
+    <p class="big2">Do you feel the same about me?</p>
+    <div class="arena" id="arena"><button class="btn yes" id="yes">Yes</button><button class="btn no" id="no" aria-disabled="true" tabindex="-1">No</button></div>
+    <p class="out" id="askOut" aria-live="polite">Just for fun. No pressure at all.</p>
+  </section>
+</div></main>
+
+<script>
+var SIGNED = "With respect and gratitude";
+var RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+var $ = function (i) { return document.getElementById(i); };
+function R(a, b) { return a + Math.random() * (b - a); }
+function cl(v) { return Math.min(1, Math.max(0, v)); }
+function c(p, a, b) { return cl((p - a) / (b - a)); }
+function mx(a, b, t) { return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(",") + ")"; }
+
+var tc = [[214,51,108],[232,125,30],[124,92,214],[196,48,110],[222,110,40],[96,72,196]], nm = $("name");
+"Husnah".split("").forEach(function (ch, i) {
+  var s = document.createElement("span"); s.className = "ltr"; s.textContent = ch;
+  s.style.cssText = "--r:" + tc[i][0] + ";--g:" + tc[i][1] + ";--b:" + tc[i][2];
+  nm.appendChild(s);
+});
+var ltr = nm.children;
+
+var pal = [["#f06292","#f8bbd0"],["#ab6fd1","#e1bee7"],["#ff9f43","#ffe0b2"],["#fdd835","#fff9c4"],["#e8618c","#ffc1d6"],["#7e6bd6","#d1c4f5"]];
+function flower(k, w) {
+  var s = '<svg viewBox="-24 -24 48 80" width="' + w + '" aria-hidden="true"><path d="M0 6Q-3 28 0 54" stroke="#3f8f5a" stroke-width="2.2" fill="none"/><path d="M0 34Q-12 28 -14 36Q-6 40 0 34Z" fill="#4faa6a"/><g fill="' + pal[k][0] + '" opacity=".92">';
+  for (var i = 0; i < 8; i++) s += '<ellipse cx="0" cy="-11" rx="4.6" ry="11" transform="rotate(' + (i * 45) + ')"/>';
+  s += '</g><g fill="' + pal[k][1] + '">';
+  for (i = 0; i < 6; i++) s += '<ellipse cx="0" cy="-6" rx="3.4" ry="7" transform="rotate(' + (i * 60 + 30) + ')"/>';
+  return s + '</g><circle r="3.6" fill="#ffd36b"/></svg>';
+}
+var fx = $("fx"), fls = [];
+for (var i = 0; i < 20; i++) {
+  var d = document.createElement("div");
+  d.className = "fl"; d.style.cssText = "position:absolute;left:" + (i * 5 + R(-1, 3)) + "%;bottom:" + R(6, 21) + "%";
+  d.innerHTML = flower(i % 6, R(30, 58)); fx.appendChild(d);
+  fls.push({e: d, d: R(0, .55), ph: R(0, 6.28)});
+}
+
+var caps = [
+  "It was dark, and everything felt quiet.",
+  "He walked with his hands in his pockets, the way you do when you have learned to find your own way in the dark.",
+  "Then Husnah arrived, and greeted him with a small, gracious bow.",
+  "And the dark had nowhere left to stand. He straightened up, and suddenly he was rather dashing.",
+  "Color came back. The flowers remembered how to open.",
+  "It was not only her smile that did it. It was her character: humble, caring, and wonderfully smart.",
+  "Keep scrolling. There is something I want you to know."
+];
+var cuts = [0, .16, .3, .44, .58, .72, .86];
+
+var cv = $("cv"), cx = cv.getContext("2d"), W, H, DPR;
+function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+size(); addEventListener("resize", size);
+var ps = [];
+for (i = 0; i < 95; i++) ps.push({x: R(0, 1), y: R(0, 1), z: R(.45, 1.1), a: R(0, 6.28), va: R(-.03, .03), s: R(3, 8), ph: R(0, 6.28)});
+
+var tall = $("tall"), st = $("stage"), cap = $("cap"), sh = $("sh"), bar = $("bar"), cur = $("cur");
+var man = $("man"), wm = $("wm"), legs = man.querySelectorAll(".leg"), sway = $("sway");
+var tg = 0, sp = 0, amp = 1, gust = 0, ci = -1, mxp = -999, myp = -999, rx = 0, ry = 0, prevK = -1;
+function onScroll() { var r = tall.getBoundingClientRect(); tg = cl(-r.top / (r.height - innerHeight)); var d = document.documentElement; bar.style.width = (scrollY / (d.scrollHeight - innerHeight) * 100) + "%"; }
+addEventListener("scroll", onScroll, {passive: true}); onScroll();
+addEventListener("pointermove", function (e) { mxp = e.clientX; myp = e.clientY; });
+addEventListener("pointerleave", function () { mxp = myp = -999; });
+
+function frame(t) {
+  var prev = sp; sp = RM ? tg : sp + (tg - sp) * .075;
+  var v = sp - prev, walk = c(sp, 0, .38), enter = c(sp, .3, .52), warm = c(sp, .42, .6), bloom = c(sp, .42, .8);
+  $("sky").style.background = "linear-gradient(" + mx([4,7,22], [255,201,220], warm) + "," + mx([24,32,66], [255,232,194], warm) + ")";
+  $("h1").setAttribute("fill", mx([26,36,74], [172,220,170], warm));
+  $("h2").setAttribute("fill", mx([18,26,56], [127,200,135], warm));
+  $("gnd").style.background = mx([12,18,40], [134,196,124], warm);
+  var sun = $("sun"); sun.style.opacity = warm; sun.style.transform = "translateY(" + ((1 - warm) * 30) + "%)";
+  $("h1").setAttribute("transform", "translate(" + (-sp * 40) + " 0)"); $("h2").setAttribute("transform", "translate(" + (-sp * 80) + " 0)");
+  st.classList.toggle("still", sp > .38); st.classList.toggle("lite", sp > .55); st.classList.toggle("dash", sp > .46);
+  for (var i = 0; i < ltr.length; i++) {
+    var tt = cl(warm * 1.5 - i * .12);
+    ltr[i].style.setProperty("--t", tt.toFixed(3));
+    ltr[i].style.transform = RM ? "" : "translateY(" + (Math.sin(t * .0012 + i) * 7 * tt).toFixed(1) + "px)";
+  }
+  fls.forEach(function (f) {
+    var s = cl(bloom * 1.6 - f.d), r = RM ? 0 : Math.sin(t * .0014 + f.ph) * 4 * s;
+    f.e.style.transform = "scale(" + s.toFixed(3) + ") rotate(" + r.toFixed(2) + "deg)";
+  });
+  amp += ((walk < 1 ? 1 : 0) - amp) * .1;
+  var a = Math.sin(walk * 140) * 20 * amp;
+  legs[0].style.transform = "rotate(" + a + "deg)"; legs[1].style.transform = "rotate(" + (-a) + "deg)";
+  man.style.left = (6 + walk * 22) + "%";
+  man.style.transform = "translateY(" + (-Math.abs(Math.sin(walk * 140)) * 4 * amp) + "px)";
+  wm.style.left = (108 - enter * 48) + "%";
+  var bw = Math.sin(Math.PI * c(sp, .5, .68));
+  sway.setAttribute("transform", "rotate(" + ((RM ? 0 : Math.sin(t * .001) * 1.4) - 9 * bw) + " 60 215)");
+  var k = 0; for (var j = 0; j < cuts.length; j++) if (sp >= cuts[j]) k = j;
+  if (k !== ci) { var first = ci === -1; ci = k; cap.classList.add("out"); setTimeout(function () { cap.textContent = caps[k]; cap.classList.remove("out"); }, first ? 0 : 280); }
+  sh.style.opacity = sp < .03 ? 1 : 0;
+
+  gust *= .985;
+  cx.clearRect(0, 0, W, H);
+  var wind = Math.sin(t * .0004) * .0003 + v * .02 + gust * .0014;
+  for (i = 0; i < ps.length; i++) {
+    var p = ps[i];
+    if (!RM) {
+      p.y += (.0007 + .0016 * p.z) * (1 + Math.abs(v) * 90 + gust * 6);
+      p.x += wind * p.z + Math.sin(t * .0009 + p.ph) * .00035;
+      p.a += p.va * (1 + warm);
+    }
+    if (p.y > 1.04) { p.y = -.04; p.x = Math.random(); }
+    if (p.x > 1.04) p.x = -.04; if (p.x < -.04) p.x = 1.04;
+    var px = p.x * W, py = p.y * H, dx = px - mxp, dy = py - myp, dd = dx * dx + dy * dy;
+    if (dd < 12000 && !RM) { var f = (1 - dd / 12000) * 26; px += dx / Math.sqrt(dd + 1) * f; py += dy / Math.sqrt(dd + 1) * f; }
+    cx.fillStyle = mx([190,205,255], p.z > .8 ? [255,128,170] : [255,182,208], warm);
+    cx.globalAlpha = .85;
+    cx.beginPath(); cx.ellipse(px, py, p.s * p.z, p.s * p.z * (1 - .5 * warm), p.a, 0, 6.283); cx.fill();
+  }
+  rx += (mxp - rx) * .18; ry += (myp - ry) * .18;
+  cur.style.transform = "translate(" + rx + "px," + ry + "px)";
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+document.addEventListener("mouseover", function (e) { cur.classList.toggle("big", !!e.target.closest("button")); });
+
+var q = [
+  ["Humble", "You carry your goodness quietly and never ask to be noticed. That is exactly why it shines."],
+  ["Caring", "You notice people. You remember what matters to them, and you show up for it in small, real ways."],
+  ["Smart", "You are sharp and thoughtful, and you use it gently. Talking with you makes me think better."],
+  ["Grace", "The way you bend a little when you greet people tells me everything about the heart you carry."],
+  ["Your smile", "It is the kind of smile that turns a dark day into a bright one. I am grateful every time I see it."]
+];
+var ql = $("ql");
+q.forEach(function (x) {
+  var li = document.createElement("li");
+  li.innerHTML = '<button class="qb" aria-expanded="false">' + x[0] + '</button><div class="qp"><div><p>' + x[1] + '</p></div></div>';
+  var b = li.firstChild;
+  b.addEventListener("click", function () {
+    var was = li.classList.contains("open");
+    [].forEach.call(ql.children, function (o) { o.classList.remove("open"); o.firstChild.setAttribute("aria-expanded", "false"); });
+    if (!was) { li.classList.add("open"); b.setAttribute("aria-expanded", "true"); gust = Math.max(gust, 1.2); }
+  });
+  ql.appendChild(li);
+});
+$("signed").textContent = SIGNED;
+$("petals").addEventListener("click", function () { gust = 6; });
+
+var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold: .15});
+[].forEach.call(document.querySelectorAll(".rv"), function (e) { io.observe(e); });
+
+document.documentElement.classList.add("lock");
+function go() { $("intro").classList.add("gone"); document.documentElement.classList.remove("lock"); }
+setTimeout(go, 2800); $("intro").addEventListener("click", go);
+
+var no = $("no"), yes = $("yes"), ar = $("arena"), ao = $("askOut"), dc = 0, lastD = 0;
+var dl = ["Nice try.", "The No button is shy today.", "Too slow.", "It ran away. Can you blame it?", "So close. Not close enough.", "No has left the building.", "That button has a family to feed.", "Careful, it bites. Just kidding, it flees.", "I may have glued it to a trampoline.", "The IT guy built this one. It never loses."];
+var lb = ["No", "Nope", "Hmm, no", "Still no?", "No (really)"];
+function place() {
+  var aw = ar.clientWidth - no.offsetWidth, ah = ar.clientHeight - no.offsetHeight, a = ar.getBoundingClientRect(), y = yes.getBoundingClientRect(), x, z, k = 0, ok;
+  do {
+    x = R(0, aw); z = R(0, ah); k++;
+    ok = x + a.left > y.right + 12 || x + a.left + no.offsetWidth < y.left - 12 || z + a.top > y.bottom + 12 || z + a.top + no.offsetHeight < y.top - 12;
+  } while (!ok && k < 14);
+  no.style.left = x + "px"; no.style.top = z + "px";
+}
+function dodge(e) {
+  if (e && e.cancelable) e.preventDefault();
+  var n = Date.now(); if (n - lastD < 150) return; lastD = n; dc++;
+  place(); ao.textContent = dl[dc % dl.length]; no.textContent = lb[dc % lb.length];
+  yes.style.transform = "scale(" + Math.min(1.6, 1 + dc * .05) + ")";
+}
+no.addEventListener("pointerenter", dodge); no.addEventListener("pointerdown", dodge);
+no.addEventListener("click", function (e) { e.preventDefault(); dodge(); });
+ar.addEventListener("pointermove", function (e) { var r = no.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); if (dx * dx + dy * dy < 6400) dodge(); });
+yes.addEventListener("click", function () { ar.hidden = true; ao.textContent = "Alhamdulillah. You just made my whole day."; gust = 6; });
+</script>
+</body>
+</html>
